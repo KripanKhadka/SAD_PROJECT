@@ -1,0 +1,232 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Create Service Request{% endblock %}
+
+{% block extra_css %}
+<style>
+    .form-container {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        border: 1px solid #e2e8f0;
+        overflow: hidden;
+    }
+    
+    .form-header {
+        background: linear-gradient(135deg, #0f172a 0%, #1a2744 100%);
+        color: white;
+        padding: 2rem;
+        font-size: 1.5rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .form-body {
+        padding: 2.5rem;
+    }
+    
+    .form-section {
+        margin-bottom: 2rem;
+    }
+    
+    .form-section h6 {
+        font-size: 0.95rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #0ea5e9;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 2px solid #e2e8f0;
+    }
+    
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+    
+    .form-group:last-child {
+        margin-bottom: 0;
+    }
+    
+    .form-label {
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .form-label .required {
+        color: #ef4444;
+        font-weight: 800;
+    }
+    
+    .form-control,
+    .form-select {
+        font-size: 0.95rem;
+    }
+    
+    .form-hint {
+        font-size: 0.85rem;
+        color: #64748b;
+        margin-top: 0.5rem;
+        font-weight: 500;
+    }
+    
+    .form-error {
+        color: #ef4444;
+        font-size: 0.85rem;
+        margin-top: 0.5rem;
+        font-weight: 600;
+    }
+    
+    .submit-section {
+        display: grid;
+        gap: 1rem;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid #e2e8f0;
+    }
+    
+    .btn-submit {
+        padding: 0.85rem 2rem;
+        font-size: 1rem;
+        font-weight: 700;
+    }
+    
+    @media (max-width: 768px) {
+        .form-body {
+            padding: 1.5rem;
+        }
+        
+        .form-section h6 {
+            margin-bottom: 1rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-4">
+    <div class="col-lg-8">
+        <div class="form-container">
+            <div class="form-header">
+                <i class="fas fa-plus-circle"></i> Create New Service Request
+            </div>
+            <div class="form-body">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <!-- Service Details Section -->
+                    <div class="form-section">
+                        <h6><i class="fas fa-info-circle"></i> Service Details</h6>
+                        
+                        <div class="form-group">
+                            <label for="{{ form.category.id_for_label }}" class="form-label">
+                                Service Category
+                                <span class="required">*</span>
+                            </label>
+                            {{ form.category }}
+                            {% if form.category.errors %}<div class="form-error">{{ form.category.errors.0 }}</div>{% endif %}
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="{{ form.description.id_for_label }}" class="form-label">
+                                Description
+                                <span class="required">*</span>
+                            </label>
+                            {{ form.description }}
+                            {% if form.description.errors %}<div class="form-error">{{ form.description.errors.0 }}</div>{% endif %}
+                            <div class="form-hint"><i class="fas fa-lightbulb"></i> Provide detailed information about the issue</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Location Section -->
+                    <div class="form-section">
+                        <h6><i class="fas fa-map-marker-alt"></i> Location</h6>
+                        
+                        <div class="form-group">
+                            <label for="{{ form.address.id_for_label }}" class="form-label">
+                                Address
+                                <span class="required">*</span>
+                            </label>
+                            <div class="d-flex align-items-start gap-2">
+                                {{ form.address }}
+                                <button type="button" class="btn btn-outline-secondary" onclick="fillAddressWithLocation('{{ form.address.id_for_label }}')">
+                                    <i class="fas fa-location-arrow"></i>
+                                </button>
+                            </div>
+                            {% if form.address.errors %}<div class="form-error">{{ form.address.errors.0 }}</div>{% endif %}
+                            <small class="form-hint">Click the arrow to autofill your current location</small>
+                        </div>
+                    </div>
+                    
+                    <!-- Schedule Section -->
+                    <div class="form-section">
+                        <h6><i class="fas fa-calendar-alt"></i> Schedule</h6>
+                        
+                        <div class="row gx-3">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="{{ form.preferred_date.id_for_label }}" class="form-label">
+                                        Preferred Date
+                                        <span class="required">*</span>
+                                    </label>
+                                    {{ form.preferred_date }}
+                                    {% if form.preferred_date.errors %}<div class="form-error">{{ form.preferred_date.errors.0 }}</div>{% endif %}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="{{ form.preferred_time.id_for_label }}" class="form-label">
+                                        Preferred Time
+                                    </label>
+                                    {{ form.preferred_time }}
+                                    {% if form.preferred_time.errors %}<div class="form-error">{{ form.preferred_time.errors.0 }}</div>{% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Priority Section -->
+                    <div class="form-section">
+                        <h6><i class="fas fa-flag"></i> Priority</h6>
+                        
+                        <div class="form-group">
+                            <label for="{{ form.priority.id_for_label }}" class="form-label">
+                                Priority Level
+                            </label>
+                            {{ form.priority }}
+                            {% if form.priority.errors %}<div class="form-error">{{ form.priority.errors.0 }}</div>{% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Media Section -->
+                    <div class="form-section">
+                        <h6><i class="fas fa-image"></i> Attachment</h6>
+                        
+                        <div class="form-group">
+                            <label for="{{ form.image.id_for_label }}" class="form-label">
+                                Upload Photo <span style="font-size: 0.85rem; color: #64748b; font-weight: 500;">(Optional)</span>
+                            </label>
+                            {{ form.image }}
+                            {% if form.image.errors %}<div class="form-error">{{ form.image.errors.0 }}</div>{% endif %}
+                            <div class="form-hint"><i class="fas fa-paperclip"></i> Help technicians understand the problem better with a photo</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Submit Section -->
+                    <div class="submit-section">
+                        <button type="submit" class="btn btn-primary btn-submit btn-lg fw-bold">
+                            <i class="fas fa-check-circle"></i> Submit Request
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

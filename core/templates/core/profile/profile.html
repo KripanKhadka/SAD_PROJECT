@@ -1,0 +1,63 @@
+{% extends 'core/base.html' %}
+
+{% block title %}User Profile{% endblock %}
+
+{% block content %}
+<div class="row py-4">
+    <div class="col-lg-8 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0"><i class="fas fa-user-circle"></i> User Profile</h4>
+                    <a href="{% url 'edit-profile' %}" class="btn btn-sm btn-primary">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </a>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row mb-4">
+                    <div class="col-md-3 text-center">
+                        {% if profile.photo %}
+                            <img src="{{ profile.photo.url }}" alt="Profile" class="img-fluid rounded-circle" style="width: 150px; height: 150px; object-fit: cover;">
+                        {% else %}
+                            <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center text-white" style="width: 150px; height: 150px; margin: 0 auto; font-size: 3rem;">
+                                <i class="fas fa-user"></i>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-9">
+                        <h5 class="mb-3">{{ user.get_full_name|default:user.username }}</h5>
+                        <p class="mb-2"><strong>Email:</strong> {{ user.email }}</p>
+                        <p class="mb-2"><strong>Role:</strong> <span class="badge bg-primary">{{ profile.get_role_display }}</span></p>
+                        <p class="mb-2"><strong>Phone:</strong> {{ profile.phone|default:"Not provided" }}</p>
+                        {% if profile.address %}
+                            <p class="mb-0"><strong>Address:</strong> {{ profile.address }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <hr>
+                
+                {% if profile.role == 'technician' %}
+                    <div class="alert alert-info">
+                        <h6 class="alert-heading"><i class="fas fa-tools"></i> Technician Information</h6>
+                        {% if tech_profile %}
+                            <p class="mb-2"><strong>Rating:</strong> 
+                                <span class="badge bg-warning">
+                                    ★ {{ tech_profile.rating|floatformat:1 }}
+                                </span>
+                            </p>
+                            <p class="mb-0"><strong>Completed Requests:</strong> {{ tech_profile.total_requests_completed }}</p>
+                        {% endif %}
+                    </div>
+                {% endif %}
+                
+                <div class="text-muted small">
+                    <p class="mb-1">Member since: {{ profile.created_at|date:"M d, Y" }}</p>
+                    <p class="mb-0">Last updated: {{ profile.updated_at|date:"M d, Y H:i" }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

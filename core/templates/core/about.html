@@ -1,0 +1,103 @@
+{% extends 'core/base.html' %}
+
+{% block title %}About Us{% endblock %}
+
+{% block content %}
+<div class="row py-5">
+    <div class="col-lg-8 mx-auto">
+        <h1 class="mb-4">About Service Request Tracking System</h1>
+        
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-lightbulb"></i> Our Mission</h5>
+                <p class="card-text">
+                    To revolutionize maintenance request handling by providing an intelligent, efficient, and transparent 
+                    platform that connects customers with qualified technicians and tracks the entire service lifecycle.
+                </p>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-cogs"></i> Key Features</h5>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                        <strong>Smart Assignment:</strong> Intelligently match requests to suitable technicians based on skills and availability
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Real-time Tracking:</strong> Monitor request status, technician location, and estimated completion times
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Image Support:</strong> Upload photos of issues for better understanding and diagnosis
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Feedback System:</strong> Rate and review service quality to maintain high standards
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Admin Analytics:</strong> Comprehensive dashboards and reports for system management
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Priority Management:</strong> Categorize requests by urgency for optimal scheduling
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-users"></i> For Different Users</h5>
+                
+                <div class="row mt-3">
+                    <div class="col-md-4 mb-3">
+                        <h6 class="text-primary"><i class="fas fa-customer"></i> Customers</h6>
+                        <ul class="small">
+                            <li>Submit service requests easily</li>
+                            <li>Track request progress in real-time</li>
+                            <li>View work notes and updates</li>
+                            <li>Provide feedback and ratings</li>
+                            <li>Maintain request history</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <h6 class="text-primary"><i class="fas fa-wrench"></i> Technicians</h6>
+                        <ul class="small">
+                            <li>View assigned work orders</li>
+                            <li>Update job progress</li>
+                            <li>Add detailed work notes</li>
+                            <li>Upload before/after photos</li>
+                            <li>Build reputation and ratings</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <h6 class="text-primary"><i class="fas fa-chart-bar"></i> Administrators</h6>
+                        <ul class="small">
+                            <li>Manage users and roles</li>
+                            <li>Configure service categories</li>
+                            <li>Assign requests to technicians</li>
+                            <li>View system analytics</li>
+                            <li>Generate performance reports</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-info-circle"></i> Technology Stack</h5>
+                <p class="card-text mb-0">
+                    Built with Django for robust backend, SQLite for data persistence, Bootstrap for responsive design, 
+                    and modern web practices for security and scalability.
+                </p>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <p class="text-muted">
+                <strong>Service Request Tracking System v1.0</strong><br>
+                Making maintenance management smarter, one request at a time.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

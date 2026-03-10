@@ -1,0 +1,380 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Request Details - SR-{{ service_request.id }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    .request-header {
+        background: linear-gradient(135deg, #0f172a 0%, #1a2744 100%);
+        color: white;
+        padding: 2rem;
+        border-radius: 12px;
+        margin-bottom: 2rem;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .request-header h2 {
+        font-size: 1.8rem;
+        font-weight: 800;
+        margin: 0;
+    }
+    
+    .info-group {
+        margin-bottom: 1.5rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    
+    .info-group:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+    
+    .info-label {
+        font-weight: 700;
+        color: #0f172a;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        display: block;
+        margin-bottom: 0.5rem;
+    }
+    
+    .info-value {
+        color: #475569;
+        font-weight: 500;
+    }
+    
+    .photo-gallery {
+        margin-top: 1rem;
+        display: grid;
+        gap: 1rem;
+    }
+    
+    .photo-gallery img {
+        border-radius: 8px;
+        max-width: 100%;
+        max-height: 400px;
+        object-fit: cover;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    
+    .note-item {
+        background: #f8fafc;
+        border-radius: 8px;
+        padding: 1.25rem;
+        margin-bottom: 1rem;
+        border-left: 4px solid #0ea5e9;
+    }
+    
+    .note-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.75rem;
+    }
+    
+    .note-header strong {
+        color: #0f172a;
+        font-size: 0.95rem;
+    }
+    
+    .note-header small {
+        color: #94a3b8;
+        font-weight: 500;
+    }
+    
+    .note-content {
+        color: #475569;
+        font-weight: 500;
+        margin: 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="request-header">
+    <div>
+        <h2><strong style="color: #0ea5e9;">SR-{{ service_request.id }}</strong></h2>
+        <p style="margin-top: 0.5rem; margin-bottom: 0; opacity: 0.9;">{{ service_request.category.name }}</p>
+    </div>
+    <span class="badge status-badge-{{ service_request.status }}" style="font-size: 1rem;">{{ service_request.get_status_display }}</span>
+</div>
+
+<div class="row">
+    <!-- Main Details -->
+    <div class="col-lg-8">
+        <!-- Request Information -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-info-circle"></i> Request Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="info-group">
+                    <span class="info-label">Category</span>
+                    <div class="info-value">{{ service_request.category.name }}</div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="info-group">
+                            <span class="info-label">Priority</span>
+                            <div class="info-value">
+                                {% if service_request.priority == 'urgent' %}
+                                    <span class="badge" style="background: linear-gradient(135deg, #fecaca 0%, #fca5a5 100%); color: #7f1d1d;">{{ service_request.get_priority_display }}</span>
+                                {% elif service_request.priority == 'high' %}
+                                    <span class="badge" style="background: linear-gradient(135deg, #fed7aa 0%, #fdba74 100%); color: #78350f;">{{ service_request.get_priority_display }}</span>
+                                {% else %}
+                                    <span class="badge" style="background: linear-gradient(135deg, #bfdbfe 0%, #93c5fd 100%); color: #1e3a8a;">{{ service_request.get_priority_display }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-group">
+                            <span class="info-label">Status</span>
+                            <div class="info-value">
+                                <span class="badge status-badge-{{ service_request.status }}">{{ service_request.get_status_display }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="info-group">
+                            <span class="info-label">Created</span>
+                            <div class="info-value">{{ service_request.created_at|date:"M d, Y H:i" }}</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-group">
+                            <span class="info-label">Preferred Date</span>
+                            <div class="info-value">{{ service_request.preferred_date|date:"M d, Y" }}</div>
+                        </div>
+                    </div>
+                </div>
+                
+                {% if service_request.completed_at %}
+                    <div class="info-group">
+                        <span class="info-label">Completed</span>
+                        <div class="info-value">{{ service_request.completed_at|date:"M d, Y H:i" }}</div>
+                    </div>
+                {% endif %}
+                
+                <div class="info-group">
+                    <span class="info-label">Description</span>
+                    <div class="info-value">{{ service_request.description }}</div>
+                </div>
+                
+                <div class="info-group">
+                    <span class="info-label">Address</span>
+                    <div class="info-value">{{ service_request.address }}</div>
+                </div>
+                
+                {% if service_request.image %}
+                    <div class="info-group">
+                        <span class="info-label">Issue Photo</span>
+                        <div class="photo-gallery">
+                            <img src="{{ service_request.image.url }}" alt="Issue">
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Technician Notes -->
+        {% if technician_notes %}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="fas fa-notes-medical"></i> Technician Notes</h5>
+                        {% if is_technician %}
+                            <a href="{% url 'add-notes' service_request.id %}" class="btn btn-sm btn-primary">
+                                <i class="fas fa-plus"></i> Add Note
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="card-body">
+                    {% for note in technician_notes %}
+                        <div class="note-item">
+                            <div class="note-header">
+                                <strong>{{ note.technician.get_full_name }}</strong>
+                                {% if note.technician.technician_profile.is_certified %}
+                                    <span class="verification-badge certified-badge">
+                                        <i class="fas fa-certificate"></i> Certified
+                                    </span>
+                                {% endif %}
+                                <small>{{ note.created_at|date:"M d, Y H:i" }}</small>
+                            </div>
+                            <p class="note-content">{{ note.notes }}</p>
+                            {% if note.image %}
+                                <img src="{{ note.image.url }}" alt="Note" class="img-fluid rounded mt-2" style="max-width: 200px;">
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% elif is_technician %}
+            <div class="card mb-4">
+                <div class="card-body text-center py-4">
+                    <i class="fas fa-sticky-note fa-3x mb-3" style="color: #cbd5e1;"></i>
+                    <p style="color: #64748b; margin: 0;">No notes added yet</p>
+                    <a href="{% url 'add-notes' service_request.id %}" class="btn btn-primary mt-3">
+                        <i class="fas fa-plus"></i> Add Your First Note
+                    </a>
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- Feedback -->
+        {% if feedback %}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-star"></i> Customer Feedback</h5>
+                </div>
+                <div class="card-body">
+                    <div class="info-group">
+                        <span class="info-label">Rating</span>
+                        <div class="info-value">
+                            {% for i in "x"|rjust:"5" %}
+                                {% if forloop.counter <= feedback.rating %}<span style="color: #f59e0b;">★</span>{% else %}<span style="color: #cbd5e1;">★</span>{% endif %}
+                            {% endfor %}
+                            <span style="margin-left: 0.5rem;">({{ feedback.rating }} / 5)</span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-group">
+                        <span class="info-label">Would Recommend</span>
+                        <div class="info-value">
+                            <span class="badge {% if feedback.would_recommend %}bg-success{% else %}bg-danger{% endif %}">
+                                {% if feedback.would_recommend %}Yes{% else %}No{% endif %}
+                            </span>
+                        </div>
+                    </div>
+                    
+                    {% if feedback.comments %}
+                        <div class="info-group">
+                            <span class="info-label">Comments</span>
+                            <div class="info-value">{{ feedback.comments }}</div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        {% elif is_customer and service_request.status == 'completed' %}
+            <div class="card mb-4">
+                <div class="card-body text-center py-4">
+                    <i class="fas fa-comment-dots fa-3x mb-3" style="color: #cbd5e1;"></i>
+                    <p style="color: #64748b; margin: 0;">Service completed! Please share your feedback</p>
+                    <a href="{% url 'add-feedback' service_request.id %}" class="btn btn-primary mt-3">
+                        <i class="fas fa-star"></i> Add Feedback
+                    </a>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Sidebar -->
+    <div class="col-lg-4">
+        <!-- Assignment -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-user-hard-hat"></i> Technician Assignment</h5>
+            </div>
+            <div class="card-body">
+                {% if service_request.assigned_technician %}
+                    <div class="info-group">
+                        <span class="info-label">Assigned To</span>
+                        <div class="info-value" style="font-size: 1.1rem;">
+                            {{ service_request.assigned_technician.get_full_name }}
+                            {% if service_request.assigned_technician.technician_profile.is_certified %}
+                                <span class="verification-badge certified-badge">
+                                    <i class="fas fa-certificate"></i> Certified
+                                </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="info-group">
+                        <span class="info-label">Phone</span>
+                        <div class="info-value">
+                            <a href="tel:{{ service_request.assigned_technician.profile.phone }}" style="color: #0ea5e9; text-decoration: none; font-weight: 700;">
+                                {{ service_request.assigned_technician.profile.phone }}
+                            </a>
+                        </div>
+                    </div>
+                {% else %}
+                    <p style="color: #64748b; margin: 0; text-align: center; padding: 1rem 0;">
+                        <i class="fas fa-hourglass-half" style="font-size: 1.5rem; display: block; margin-bottom: 0.5rem; color: #cbd5e1;"></i>
+                        Not assigned yet
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Status History -->
+        {% if status_history %}
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-history"></i> Status History</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush">
+                        {% for history in status_history %}
+                            <div class="list-group-item" style="padding: 1rem 1.5rem; border-bottom: 1px solid #e2e8f0;">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <strong style="color: #0f172a; text-transform: uppercase; font-size: 0.9rem;">{{ history.new_status }}</strong>
+                                        {% if history.notes %}
+                                            <div style="color: #64748b; font-size: 0.85rem; margin-top: 0.25rem; font-weight: 500;">{{ history.notes|truncatewords:15 }}</div>
+                                        {% endif %}
+                                    </div>
+                                    <small style="color: #94a3b8; white-space: nowrap; margin-left: 0.5rem;">{{ history.created_at|date:"M d" }}</small>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Action Buttons -->
+{% if is_technician and service_request.status != 'completed' %}
+    <div class="row mt-4">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-edit"></i> Update Status</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" action="{% url 'update-request-status' service_request.id %}">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label">New Status</label>
+                            <select name="status" class="form-select" required>
+                                <option value="">-- Change Status --</option>
+                                {% for value, label in service_request.STATUS_CHOICES %}
+                                    {% if value != service_request.status %}
+                                        <option value="{{ value }}">{{ label }}</option>
+                                    {% endif %}
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Notes</label>
+                            <textarea name="notes" class="form-control" rows="3" placeholder="Add notes about the status change..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update Status</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

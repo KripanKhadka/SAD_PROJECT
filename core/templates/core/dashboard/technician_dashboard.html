@@ -1,0 +1,146 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Technician Dashboard{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-lg-12">
+        <div class="dashboard-welcome">
+            <div class="greeting">
+                <i class="fas fa-tools"></i> Hi, {{ user.first_name }}
+                {% if user.technician_profile.is_certified %}
+                    <span class="badge bg-success ms-2"><i class="fas fa-certificate"></i> Certified</span>
+                {% else %}
+                    <span class="badge bg-warning ms-2"><i class="fas fa-exclamation-circle"></i> Uncertified</span>
+                {% endif %}
+            </div>
+            <div>
+                <a href="{% url 'available-requests' %}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-search"></i> Available Requests
+                </a>
+            </div>
+        </div>
+
+<!-- Fun Message -->
+<div class="fun-message" id="funMessage">
+    <i class="fas fa-lightbulb icon"></i>
+    <span></span>
+</div>
+    </div>
+</div>
+
+<!-- Quick Links -->
+<div class="row quick-links">
+    <div class="col-xl-3 col-md-4 col-sm-6">
+        <a href="{% url 'my-requests' %}" class="btn btn-outline-secondary w-100">
+            <i class="fas fa-list"></i> My Assignments
+        </a>
+    </div>
+    <div class="col-xl-3 col-md-4 col-sm-6">
+        <a href="{% url 'profile' %}" class="btn btn-outline-secondary w-100">
+            <i class="fas fa-user"></i> Profile
+        </a>
+    </div>
+    <div class="col-xl-3 col-md-4 col-sm-6">
+        <a href="{% url 'home' %}" class="btn btn-outline-secondary w-100">
+            <i class="fas fa-home"></i> Home
+        </a>
+    </div>
+</div>
+
+<!-- Image Gallery -->
+<div class="image-gallery">
+    <img src="/static/images/3.jpg" alt="Team Photo">
+    <img src="/static/images/1.webp" alt="Equipment">
+    <img src="/static/images/5.jpg" alt="Workshop">
+</div>
+
+<!-- Statistics -->
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="stat-card">
+            <div class="number"><i class="fas fa-clipboard-list"></i> <span class="count-number">{{ stats.total_assigned }}</span></div>
+            <div class="label">Total Assigned</div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="stat-card">
+            <div class="number"><i class="fas fa-hourglass-start"></i> <span class="count-number">{{ stats.pending }}</span></div>
+            <div class="label">Pending</div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="stat-card">
+            <div class="number"><i class="fas fa-spinner"></i> <span class="count-number">{{ stats.in_progress }}</span></div>
+            <div class="label">In Progress</div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="stat-card">
+            <div class="number"><i class="fas fa-check-circle"></i> <span class="count-number">{{ stats.completed }}</span></div>
+            <div class="label">Completed</div>
+        </div>
+    </div>
+</div>
+
+<!-- Active Assignments -->
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-tasks"></i> Active Assignments</h5>
+            </div>
+            <div class="card-body p-0">
+                {% if assigned_requests %}
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Request ID</th>
+                                    <th>Category</th>
+                                    <th>Customer</th>
+                                    <th>Status</th>
+                                    <th>Priority</th>
+                                    <th>Due Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for request in assigned_requests %}
+                                    <tr class="request-card">
+                                        <td><strong>SR-{{ request.id }}</strong></td>
+                                        <td>{{ request.category.name }}</td>
+                                        <td>{{ request.customer.get_full_name|truncatechars:20 }}</td>
+                                        <td><span class="badge status-badge-{{ request.status }}">{{ request.get_status_display }}</span></td>
+                                        <td>
+                                            {% if request.priority == 'urgent' %}
+                                                <span class="badge bg-danger">{{ request.get_priority_display }}</span>
+                                            {% elif request.priority == 'high' %}
+                                                <span class="badge bg-warning">{{ request.get_priority_display }}</span>
+                                            {% else %}
+                                                <span class="badge bg-info">{{ request.get_priority_display }}</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>{{ request.preferred_date|date:"M d, Y" }}</td>
+                                        <td>
+                                            <a href="{% url 'request-detail' request.id %}" class="btn btn-sm btn-outline-primary">
+                                                View
+                                            </a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="p-4 text-center text-muted">
+                        <p><i class="fas fa-check-circle fa-3x mb-3 d-block"></i></p>
+                        <p>No active assignments</p>
+                        <a href="{% url 'available-requests' %}" class="btn btn-primary">View Available Requests</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

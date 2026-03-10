@@ -1,0 +1,56 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Add Feedback{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-4">
+    <div class="col-lg-7">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="fas fa-star"></i> Service Feedback</h4>
+            </div>
+            <div class="card-body p-4">
+                <p class="text-muted mb-4">Please share your feedback about the service for <strong>SR-{{ service_request.id }}</strong></p>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-4">
+                        <label class="form-label">Rating <span class="text-danger">*</span></label>
+                        <div class="rating-input">
+                            {% for value, label in form.rating.field.choices %}
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" id="rating{{ value }}" name="rating" value="{{ value }}" required>
+                                    <label class="form-check-label fs-4" for="rating{{ value }}">
+                                        {% for i in "x"|rjust:value %}★{% endfor %}<span style="color: #ccc;">{% for i in "x"|rjust:"5"|add:"-"|add:value %}★{% endfor %}</span>
+                                    </label>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="comments" class="form-label">Comments <span class="text-muted">(Optional)</span></label>
+                        <textarea class="form-control" id="comments" name="comments" rows="5" placeholder="Share your experience..."></textarea>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="would_recommend" name="would_recommend" value="on" checked>
+                            <label class="form-check-label" for="would_recommend">
+                                I would recommend this service
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg fw-bold">
+                            <i class="fas fa-paper-plane"></i> Submit Feedback
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

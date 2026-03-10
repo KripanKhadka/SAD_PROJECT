@@ -1,0 +1,291 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Home - Service Request Tracking System{% endblock %}
+
+{% block content %}
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);
+        border-radius: 20px;
+        padding: 4rem 2rem;
+        margin-bottom: 4rem;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(14, 165, 233, 0.1) 0%, transparent 70%);
+        border-radius: 50%;
+    }
+    
+    .hero-section::after {
+        content: '';
+        position: absolute;
+        bottom: -30%;
+        left: -10%;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(6, 182, 212, 0.08) 0%, transparent 70%);
+        border-radius: 50%;
+    }
+    
+    .hero-content {
+        position: relative;
+        z-index: 1;
+    }
+    
+    .hero-content h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #0f172a 0%, #0ea5e9 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 1.5rem;
+        letter-spacing: -1px;
+    }
+    
+    .hero-content p {
+        font-size: 1.3rem;
+        color: #475569;
+        font-weight: 500;
+        margin-bottom: 2rem;
+    }
+    
+    .features-section h2 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #0f172a 0%, #0ea5e9 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 3rem;
+    }
+    
+    .feature-card {
+        background: white;
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        border: 1px solid #e2e8f0;
+        transition: all 0.3s ease;
+        height: 100%;
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 32px rgba(14, 165, 233, 0.2);
+        border-color: #0ea5e9;
+    }
+    
+    .feature-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 2.5rem;
+        color: white;
+    }
+    
+    .feature-card h5 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 1rem;
+    }
+    
+    .feature-card p {
+        color: #64748b;
+        line-height: 1.6;
+        font-weight: 500;
+    }
+    
+    .howitworks-section {
+        background: linear-gradient(135deg, #f0f9ff 0%, #f0fdff 100%);
+        border-radius: 20px;
+        padding: 4rem 2rem;
+        margin: 4rem 0;
+        border: 2px solid #e0f2fe;
+    }
+    
+    .howitworks-section h2 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #0f172a 0%, #0ea5e9 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 3rem;
+    }
+    
+    .step-card {
+        text-align: center;
+    }
+    
+    .step-number {
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: white;
+        box-shadow: 0 8px 24px rgba(14, 165, 233, 0.3);
+    }
+    
+    .step-card h5 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 1rem;
+    }
+    
+    .step-card p {
+        color: #64748b;
+        font-weight: 500;
+    }
+</style>
+
+<div class="hero-section">
+    <div class="hero-content">
+        <div class="text-center">
+            <h1><i class="fas fa-tools"></i> Service Request System</h1>
+            <p>Efficiently manage maintenance requests with intelligent task assignment and real-time tracking</p>
+            {% if not user.is_authenticated %}
+                <div>
+                    <a href="{% url 'register' %}" class="btn btn-primary btn-lg me-3 mb-2">Get Started</a>
+                    <a href="{% url 'login' %}" class="btn btn-outline-primary btn-lg mb-2">Login</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Statistics -->
+<div class="row mb-5">
+    <div class="col-12">
+        <div class="row gx-4">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stat-card">
+                    <i class="fas fa-list fa-2x mb-3" style="color: #0ea5e9;"></i>
+                    <div class="number">{{ total_requests }}</div>
+                    <div class="label">Total Requests</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stat-card">
+                    <i class="fas fa-check-circle fa-2x mb-3" style="color: #10b981;"></i>
+                    <div class="number">{{ completed_requests }}</div>
+                    <div class="label">Completed</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stat-card">
+                    <i class="fas fa-tags fa-2x mb-3" style="color: #f59e0b;"></i>
+                    <div class="number">{{ total_categories }}</div>
+                    <div class="label">Categories</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="stat-card">
+                    <i class="fas fa-star fa-2x mb-3" style="color: #f59e0b;"></i>
+                    <div class="number">{% widthratio avg_rating 1 0 %}</div>
+                    <div class="label">Avg Rating</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features -->
+<div class="features-section">
+    <h2 class="text-center">Key Features</h2>
+    <div class="row gx-4">
+        <div class="col-lg-6 col-md-6 mb-4">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h5>For Customers</h5>
+                <p>Easy request submission, real-time tracking, schedule management, and feedback system</p>
+            </div>
+        </div>
+        <div class="col-lg-6 col-md-6 mb-4">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <h5>For Technicians</h5>
+                <p>View assigned tasks, update progress, add work notes, track ratings and performance</p>
+            </div>
+        </div>
+        <div class="col-lg-6 col-md-6 mb-4">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h5>For Admins</h5>
+                <p>Comprehensive analytics, user management, category management, and performance reports</p>
+            </div>
+        </div>
+        <div class="col-lg-6 col-md-6 mb-4">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-images"></i>
+                </div>
+                <h5>Smart Features</h5>
+                <p>Image uploads, intelligent assignment, status history, and detailed feedback tracking</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- How It Works -->
+<div class="howitworks-section">
+    <h2 class="text-center">How It Works</h2>
+    <div class="row gx-5">
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h5>Create Request</h5>
+                <p>Submit a service request with details, photos, and preferred timeline</p>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h5>Smart Assignment</h5>
+                <p>System intelligently assigns to qualified technicians</p>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h5>Track Progress</h5>
+                <p>Real-time updates on request status and technician work notes</p>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="step-card">
+                <div class="step-number">4</div>
+                <h5>Provide Feedback</h5>
+                <p>Rate service and provide feedback to improve quality</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

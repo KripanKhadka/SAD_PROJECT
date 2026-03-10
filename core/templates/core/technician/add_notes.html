@@ -1,0 +1,39 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Add Work Notes{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-4">
+    <div class="col-lg-7">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="fas fa-clipboard"></i> Add Work Notes</h4>
+            </div>
+            <div class="card-body p-4">
+                <p class="text-muted mb-4">Document your work progress for <strong>SR-{{ service_request.id }}</strong></p>
+                
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="notes" class="form-label">Work Notes <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="notes" name="notes" rows="6" required placeholder="Describe what you've done, what you found, any issues, solutions applied..."></textarea>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="image" class="form-label">Upload Photo <span class="text-muted">(Optional)</span></label>
+                        <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                        <small class="text-muted">Upload before/after photos of the work</small>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg fw-bold">
+                            <i class="fas fa-save"></i> Save Notes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

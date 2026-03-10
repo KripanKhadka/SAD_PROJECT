@@ -1,0 +1,210 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Login - Service Request System{% endblock %}
+
+{% block extra_css %}
+<style>
+    .auth-container {
+        background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);
+        border-radius: 16px;
+        padding: 3rem 2rem;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+        border: 1px solid #e0f2fe;
+    }
+    
+    .auth-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    
+    .auth-header h4 {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: #0f172a;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+    }
+    
+    .auth-header p {
+        color: #64748b;
+        font-weight: 500;
+        margin: 0;
+    }
+    
+    .auth-form .form-group {
+        margin-bottom: 1.5rem;
+    }
+    
+    .auth-form .form-label {
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 0.75rem;
+    }
+    
+    .auth-form .form-control {
+        padding: 0.85rem 1rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+    
+    .auth-form .form-control[type="file"] {
+        padding: 0.5rem 1rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+    
+    .auth-form .form-control[type="file"]:focus {
+        border-color: #0ea5e9;
+        box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1);
+    }
+    
+    .certificate-notice {
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        border: 1px solid #f59e0b;
+        border-radius: 8px;
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .certificate-notice .alert-icon {
+        color: #d97706;
+        font-size: 1.2rem;
+        margin-right: 0.5rem;
+    }
+    
+    .certificate-uploaded {
+        background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+        border: 1px solid #10b981;
+        border-radius: 8px;
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+    
+    .certificate-uploaded .success-icon {
+        color: #059669;
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .auth-divider {
+        display: flex;
+        align-items: center;
+        margin: 2rem 0;
+    }
+    
+    .auth-divider::before,
+    .auth-divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background-color: #e2e8f0;
+    }
+    
+    .auth-divider span {
+        padding: 0 1rem;
+        color: #94a3b8;
+        font-weight: 600;
+        font-size: 0.85rem;
+    }
+    
+    .auth-footer {
+        text-align: center;
+        color: #64748b;
+        font-weight: 500;
+    }
+    
+    .auth-footer a {
+        color: #0ea5e9;
+        font-weight: 700;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+    
+    .auth-footer a:hover {
+        color: #06b6d4;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-5">
+    <div class="col-md-5">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h4><i class="fas fa-sign-in-alt"></i> Welcome Back</h4>
+                <p>Sign in to your account</p>
+            </div>
+            
+            {% if certificate_uploaded %}
+            <div class="certificate-uploaded">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h5 class="mb-2">Certificate Uploaded Successfully!</h5>
+                <p class="mb-0">Your certificate has been submitted for admin verification. You will be notified once your account is approved.</p>
+            </div>
+            {% endif %}
+            
+            {% if require_certificate %}
+            <div class="certificate-notice">
+                <div class="d-flex align-items-start">
+                    <div class="alert-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div>
+                        <strong>Certificate Required</strong>
+                        <p class="mb-0 mt-1">As a technician, you need to upload your professional certificate for verification before accessing the system.</p>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            
+            <form method="post" enctype="multipart/form-data" class="auth-form">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" class="form-control" id="email" name="email" required placeholder="your@email.com" value="{{ email }}">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="password" name="password" required placeholder="••••••••">
+                </div>
+                
+                {% if require_certificate %}
+                <div class="form-group">
+                    <label for="certificate" class="form-label">
+                        <i class="fas fa-certificate"></i> Professional Certificate
+                        <small class="text-muted d-block">Upload your professional certificate for verification</small>
+                    </label>
+                    <input type="file" class="form-control" id="certificate" name="certificate" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" required>
+                    <small class="text-muted">Accepted formats: PDF, JPG, PNG, DOC, DOCX</small>
+                </div>
+                {% endif %}
+                
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-bold mt-3">
+                    <i class="fas fa-sign-in-alt"></i> 
+                    {% if require_certificate %}Upload Certificate & Sign In{% else %}Sign In{% endif %}
+                </button>
+            </form>
+            
+            <div class="auth-divider">
+                <span>New User?</span>
+            </div>
+            
+            <p class="auth-footer mb-0">
+                Don't have an account? <a href="{% url 'register' %}">Create one now</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

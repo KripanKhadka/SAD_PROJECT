@@ -1,0 +1,149 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block extra_css %}
+<style>
+    .dashboard-header {
+        background: linear-gradient(135deg, #0f172a 0%, #1a2744 100%);
+        color: white;
+        padding: 2rem;
+        border-radius: 12px;
+        margin-bottom: 2rem;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+    
+    .dashboard-header h2 {
+        font-size: 2rem;
+        font-weight: 800;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .dashboard-header p {
+        margin: 0.5rem 0 0 0;
+        opacity: 0.9;
+        font-weight: 500;
+    }
+    
+    .tools-section h5 {
+        font-weight: 700;
+        color: #0f172a;
+    }
+    
+    .tools-section {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h2><i class="fas fa-chart-bar"></i> Admin Dashboard</h2>
+    <p>System overview and management tools</p>
+</div>
+
+<!-- Key Metrics -->
+<div class="row mb-4 gx-4">
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="stat-card">
+            <i class="fas fa-list fa-2x mb-3" style="color: #0ea5e9;"></i>
+            <div class="number">{{ total_requests }}</div>
+            <div class="label">Total Requests</div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="stat-card">
+            <i class="fas fa-hourglass-half fa-2x mb-3" style="color: #f59e0b;"></i>
+            <div class="number">{{ pending_requests }}</div>
+            <div class="label">Pending</div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="stat-card">
+            <i class="fas fa-users fa-2x mb-3" style="color: #10b981;"></i>
+            <div class="number">{{ total_users }}</div>
+            <div class="label">Total Users</div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6 mb-3">
+        <div class="stat-card">
+            <i class="fas fa-tools fa-2x mb-3" style="color: #8b5cf6;"></i>
+            <div class="number">{{ total_technicians }}</div>
+            <div class="label">Technicians</div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-cogs"></i> Admin Tools</h5>
+            </div>
+            <div class="card-body">
+                <div class="tools-section">
+                    <a href="{% url 'manage-users' %}" class="btn btn-primary">
+                        <i class="fas fa-users"></i> Manage Users
+                    </a>
+                    <a href="{% url 'manage-categories' %}" class="btn btn-primary">
+                        <i class="fas fa-tags"></i> Manage Categories
+                    </a>
+                    <a href="/admin/" class="btn btn-secondary">
+                        <i class="fas fa-sliders-h"></i> Django Admin Panel
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Requests -->
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-list"></i> Recent Service Requests</h5>
+            </div>
+            <div class="card-body p-0">
+                {% if recent_requests %}
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Customer</th>
+                                    <th>Category</th>
+                                    <th>Status</th>
+                                    <th>Technician</th>
+                                    <th>Created</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for request in recent_requests %}
+                                    <tr>
+                                        <td><strong>SR-{{ request.id }}</strong></td>
+                                        <td>{{ request.customer.get_full_name|truncatechars:20 }}</td>
+                                        <td>{{ request.category.name }}</td>
+                                        <td><span class="badge status-badge-{{ request.status }}">{{ request.get_status_display }}</span></td>
+                                        <td>{{ request.assigned_technician.get_full_name|default:"—"|truncatechars:20 }}</td>
+                                        <td>{{ request.created_at|date:"M d, Y" }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="p-4 text-center text-muted">
+                        <p>No requests found</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

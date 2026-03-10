@@ -1,0 +1,277 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Register - Service Request System{% endblock %}
+
+{% block extra_css %}
+<style>
+    .auth-container {
+        background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);
+        border-radius: 16px;
+        padding: 3rem 2rem;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+        border: 1px solid #e0f2fe;
+    }
+    
+    .auth-header {
+        text-align: center;
+        margin-bottom: 2.5rem;
+    }
+    
+    .auth-header h4 {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: #0f172a;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+    }
+    
+    .auth-header p {
+        color: #64748b;
+        font-weight: 500;
+        margin: 0;
+    }
+    
+    .auth-form .form-group {
+        margin-bottom: 1.25rem;
+    }
+    
+    .auth-form .form-label {
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .auth-form .form-label .required {
+        color: #ef4444;
+        font-weight: 800;
+    }
+    
+    .auth-form .form-control,
+    .auth-form .form-select {
+        padding: 0.75rem 1rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+    
+    .auth-form .form-control:focus,
+    .auth-form .form-select:focus {
+        border-color: #0ea5e9;
+        box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1);
+    }
+    
+    .auth-form .form-control.is-invalid,
+    .auth-form .form-select.is-invalid {
+        border-color: #ef4444;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='12 12 24 24'%3e%3ccircle cx='24' cy='24' r='11' fill='none' stroke='%23ef4444' stroke-width='2'/%3e%3cpath fill='none' stroke='%23ef4444' stroke-linecap='round' stroke-width='2' d='M24 16v8m0 4v.01'/%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 0.75rem center;
+        background-size: 1.5em 1.5em;
+        padding-right: 2.5rem;
+    }
+    
+    .invalid-feedback {
+        color: #ef4444;
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: block;
+        margin-top: 0.5rem;
+    }
+    
+    .form-text {
+        color: #64748b;
+        font-size: 0.85rem;
+        font-weight: 500;
+        margin-top: 0.5rem;
+    }
+    
+    .alert {
+        border: none;
+        border-left: 4px solid;
+    }
+    
+    .alert-danger {
+        background-color: #fef2f2;
+        border-left-color: #ef4444;
+        color: #7f1d1d;
+    }
+    
+    .auth-divider {
+        display: flex;
+        align-items: center;
+        margin: 2rem 0;
+    }
+    
+    .auth-divider::before,
+    .auth-divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background-color: #e2e8f0;
+    }
+    
+    .auth-divider span {
+        padding: 0 1rem;
+        color: #94a3b8;
+        font-weight: 600;
+        font-size: 0.85rem;
+    }
+    
+    .auth-footer {
+        text-align: center;
+        color: #64748b;
+        font-weight: 500;
+    }
+    
+    .auth-footer a {
+        color: #0ea5e9;
+        font-weight: 700;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+    
+    .auth-footer a:hover {
+        color: #06b6d4;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-5">
+    <div class="col-md-6">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h4><i class="fas fa-user-plus"></i> Create Account</h4>
+                <p>Join our service platform</p>
+            </div>
+            
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    {% for error in form.non_field_errors %}
+                        <strong>{{ error }}</strong>
+                    {% endfor %}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endif %}
+            
+            <form method="post" class="auth-form">
+                {% csrf_token %}
+                
+                <div class="row gx-2">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="first_name" class="form-label">First Name <span class="required">*</span></label>
+                            <input type="text" class="form-control {% if form.first_name.errors %}is-invalid{% endif %}" 
+                                   id="first_name" name="first_name" required value="{{ form.first_name.value|default:'' }}" placeholder="John">
+                            {% if form.first_name.errors %}
+                                <div class="invalid-feedback">{{ form.first_name.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="last_name" class="form-label">Last Name <span class="required">*</span></label>
+                            <input type="text" class="form-control {% if form.last_name.errors %}is-invalid{% endif %}" 
+                                   id="last_name" name="last_name" required value="{{ form.last_name.value|default:'' }}" placeholder="Doe">
+                            {% if form.last_name.errors %}
+                                <div class="invalid-feedback">{{ form.last_name.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email" class="form-label">Email Address <span class="required">*</span></label>
+                    <input type="email" class="form-control {% if form.email.errors %}is-invalid{% endif %}" 
+                           id="email" name="email" required value="{{ form.email.value|default:'' }}" placeholder="your@email.com">
+                    {% if form.email.errors %}
+                        <div class="invalid-feedback">{{ form.email.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                
+                <div class="form-group">
+                    <label for="role" class="form-label">Account Type <span class="required">*</span></label>
+                    <select class="form-select {% if form.role.errors %}is-invalid{% endif %}" id="role" name="role" required onchange="toggleTechnicianFields()">
+                        <option value="">-- Select Your Role --</option>
+                        <option value="customer" {% if form.role.value == 'customer' %}selected{% endif %}>
+                            <i class="fas fa-user"></i> Customer (Request Services)
+                        </option>
+                        <option value="technician" {% if form.role.value == 'technician' %}selected{% endif %}>
+                            <i class="fas fa-tools"></i> Technician (Provide Services)
+                        </option>
+                    </select>
+                    {% if form.role.errors %}
+                        <div class="invalid-feedback">{{ form.role.errors.0 }}</div>
+                    {% endif %}
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone" class="form-label">Phone Number</label>
+                    <input type="tel" class="form-control" id="phone" name="phone" value="{{ form.phone.value|default:'' }}" placeholder="+1 (555) 123-4567">
+                </div>
+                
+                <div class="form-group">
+                    <label for="address" class="form-label">Address <span style="font-size: 0.85rem; color: #94a3b8;">(optional)</span></label>
+                    <div class="d-flex align-items-start gap-2">
+                        <textarea class="form-control" id="address" name="address" rows="3" placeholder="Street address, city, state">{{ form.address.value|default:'' }}</textarea>
+                        <button type="button" class="btn btn-outline-secondary" onclick="fillAddressWithLocation('address')">
+                            <i class="fas fa-location-arrow"></i>
+                        </button>
+                    </div>
+                    <small class="form-text text-muted">Click to use your current location</small>
+                </div>
+                
+                <div class="row gx-2">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="password1" class="form-label">Password <span class="required">*</span></label>
+                            <input type="password" class="form-control {% if form.password1.errors %}is-invalid{% endif %}" 
+                                   id="password1" name="password1" required placeholder="••••••••">
+                            <small class="form-text">{{ form.password1.help_text|safe }}</small>
+                            {% if form.password1.errors %}
+                                <div class="invalid-feedback d-block">{{ form.password1.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="password2" class="form-label">Confirm Password <span class="required">*</span></label>
+                            <input type="password" class="form-control {% if form.password2.errors %}is-invalid{% endif %}" 
+                                   id="password2" name="password2" required placeholder="••••••••">
+                            {% if form.password2.errors %}
+                                <div class="invalid-feedback d-block">{{ form.password2.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-bold mt-3">
+                    <i class="fas fa-check-circle"></i> Create Account
+                </button>
+            </form>
+            
+            <div class="auth-divider">
+                <span>Already signed up?</span>
+            </div>
+            
+            <p class="auth-footer mb-0">
+                Have an account? <a href="{% url 'login' %}">Sign in now</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleTechnicianFields() {
+    const role = document.getElementById('role').value;
+    // Additional logic can be added here for dynamic field display
+}
+</script>
+{% endblock %}

@@ -1,0 +1,109 @@
+# Create the directory for HTML files
+mkdir ServiceRequestTrackingSystem/templates
+
+# Create the base.html file
+echo "<!DOCTYPE html>
+<html lang=\"en\">
+<head>
+    <meta charset=\"UTF-8\">
+    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">
+    <title>{% block title %}Service Request & Tracking System{% endblock %}</title>
+    <link rel=\"stylesheet\" href=\"{% static 'css/styles.css' %}\">
+</head>
+<body>
+    <header>
+        <h1>Service Request & Tracking System</h1>
+        <nav>
+            <ul>
+                <li><a href=\"{% url 'login' %}\">Login</a></li>
+                <li><a href=\"{% url 'service_request_list' %}\">Service Requests</a></li>
+                <li><a href=\"{% url 'logout' %}\">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        <p>&copy; {{ current_year }} Service Request & Tracking System</p>
+    </footer>
+</body>
+</html>" > ServiceRequestTrackingSystem/templates/base.html
+
+# Create the login.html file
+echo "{% extends 'base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<h2>Login</h2>
+<form method=\"post\">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type=\"submit\">Login</button>
+</form>
+{% endblock %}" > ServiceRequestTrackingSystem/templates/login.html
+
+# Create the dashboard.html file
+echo "{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h2>Dashboard</h2>
+<p>Welcome, {{ user.username }}!</p>
+{% endblock %}" > ServiceRequestTrackingSystem/templates/dashboard.html
+
+# Create the service_request_form.html file
+echo "{% extends 'base.html' %}
+
+{% block title %}Service Request Form{% endblock %}
+
+{% block content %}
+<h2>Create Service Request</h2>
+<form method=\"post\">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type=\"submit\">Submit Request</button>
+</form>
+{% endblock %}" > ServiceRequestTrackingSystem/templates/service_request_form.html
+
+# Create the service_request_list.html file
+echo "{% extends 'base.html' %}
+
+{% block title %}Service Requests{% endblock %}
+
+{% block content %}
+<h2>Your Service Requests</h2>
+<ul>
+    {% for request in service_requests %}
+        <li>{{ request.title }} - Status: {{ request.status }}</li>
+    {% empty %}
+        <li>No service requests found.</li>
+    {% endfor %}
+</ul>
+{% endblock %}" > ServiceRequestTrackingSystem/templates/service_request_list.html
+
+# Create the technician_dashboard.html file
+echo "{% extends 'base.html' %}
+
+{% block title %}Technician Dashboard{% endblock %}
+
+{% block content %}
+<h2>Assigned Service Requests</h2>
+<ul>
+    {% for request in assigned_requests %}
+        <li>{{ request.title }} - Status: {{ request.status }}</li>
+    {% empty %}
+        <li>No assigned requests found.</li>
+    {% endfor %}
+</ul>
+{% endblock %}" > ServiceRequestTrackingSystem/templates/technician_dashboard.html
+
+# Create the 404.html file
+echo "<h1>404 Not Found</h1>
+<p>The page you are looking for does not exist.</p>" > ServiceRequestTrackingSystem/templates/404.html
+
+# Create the 500.html file
+echo "<h1>500 Internal Server Error</h1>
+<p>Something went wrong on our end. Please try again later.</p>" > ServiceRequestTrackingSystem/templates/500.html

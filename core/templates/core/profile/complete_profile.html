@@ -1,0 +1,44 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Complete Your Profile{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-5">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="fas fa-user-check"></i> Complete Your Profile</h4>
+            </div>
+            <div class="card-body p-4">
+                <p class="text-muted mb-4">Let's finish setting up your account</p>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="role" class="form-label">I am a <span class="text-danger">*</span></label>
+                        <select class="form-control" id="role" name="role" required>
+                            <option value="">-- Select Role --</option>
+                            <option value="customer">Customer</option>
+                            <option value="technician">Technician</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">Phone Number</label>
+                        <input type="tel" class="form-control" id="phone" name="phone">
+                    </div>
+                    <div class="mb-3">
+                        <label for="address" class="form-label">Address</label>
+                        <div class="d-flex align-items-start gap-2">
+                            <textarea class="form-control" id="address" name="address" rows="3"></textarea>
+                            <button type="button" class="btn btn-outline-secondary" onclick="fillAddressWithLocation('address')">
+                                <i class="fas fa-location-arrow"></i>
+                            </button>
+                        </div>
+                        <small class="form-text text-muted">Use current location</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Continue</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

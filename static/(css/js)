@@ -1,0 +1,9 @@
+# For the CSS file in the static directory
+
+/ServiceRequestTrackingSystem/ServiceRequestTrackingSystem/static/css/style.css
+/* This file is intentionally left blank. */
+
+# For the JS file in the static directory
+
+/ServiceRequestTrackingSystem/ServiceRequestTrackingSystem/static/js/script.js
+/* This file is intentionally left blank. */

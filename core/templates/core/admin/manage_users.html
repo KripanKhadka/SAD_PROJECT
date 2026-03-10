@@ -1,0 +1,79 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Manage Users{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-lg-12">
+        <div class="d-flex justify-content-between align-items-center">
+            <h2><i class="fas fa-users"></i> User Management</h2>
+            <a href="/admin/core/userprofile/" class="btn btn-primary">Add New User in Admin</a>
+        </div>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="row mb-4">
+    <div class="col-lg-12">
+        <form method="get">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <select name="role" class="form-control">
+                        <option value="">All Roles</option>
+                        {% for value, label in roles %}
+                            <option value="{{ value }}" {% if request.GET.role == value %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <button type="submit" class="btn btn-primary w-100">Filter</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Users List -->
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-body p-0">
+                {% if users %}
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Phone</th>
+                                    <th>Joined</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for user in users %}
+                                    <tr>
+                                        <td><strong>{{ user.user.get_full_name }}</strong></td>
+                                        <td>{{ user.user.email }}</td>
+                                        <td><span class="badge bg-primary">{{ user.get_role_display }}</span></td>
+                                        <td>{{ user.phone|default:"—" }}</td>
+                                        <td>{{ user.created_at|date:"M d, Y" }}</td>
+                                        <td>
+                                            <a href="/admin/core/userprofile/{{ user.id }}/change/" class="btn btn-sm btn-outline-primary">Edit</a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="p-4 text-center text-muted">
+                        <p>No users found</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

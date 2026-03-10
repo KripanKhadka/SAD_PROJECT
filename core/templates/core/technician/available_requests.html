@@ -1,0 +1,56 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Available Requests{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-lg-12">
+        <h2><i class="fas fa-list-check"></i> Available Service Requests</h2>
+        <p class="text-muted">Browse and accept new service requests that match your specializations</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-12">
+        {% if requests %}
+            <div class="row">
+                {% for request in requests %}
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100">
+                            <div class="card-header bg-light">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h6 class="mb-0"><strong>SR-{{ request.id }}</strong></h6>
+                                    <span class="badge {% if request.priority == 'urgent' %}bg-danger{% elif request.priority == 'high' %}bg-warning{% else %}bg-info{% endif %}">
+                                        {{ request.get_priority_display }}
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">{{ request.category.name }}</h5>
+                                <p class="card-text text-muted">{{ request.description|truncatewords:20 }}</p>
+                                <div class="mb-3">
+                                    <small class="d-block"><strong>Location:</strong> {{ request.address|truncatechars:40 }}</small>
+                                    <small class="d-block"><strong>Preferred Date:</strong> {{ request.preferred_date|date:"M d, Y" }}</small>
+                                    <small class="d-block"><strong>Customer:</strong> {{ request.customer.get_full_name }}</small>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-light">
+                                <a href="{% url 'request-detail' request.id %}" class="btn btn-primary btn-sm w-100">
+                                    <i class="fas fa-eye"></i> View & Accept
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="card">
+                <div class="card-body text-center py-5 text-muted">
+                    <i class="fas fa-search fa-3x mb-3 d-block"></i>
+                    <p>No available requests matching your specialization</p>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
